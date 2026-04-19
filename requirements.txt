@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+openai
+torch
+diffusers
+transformers
+accelerate
+pillow
+moviepy
+pydantic
+numpy
+imageio
+imageio-ffmpeg
+python-dotenv

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 AI Text-to-Video Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <i class="fas fa-video"></i>
+                AI Story Generator
+            </h1>
+            <p class="subtitle">Turn text into cinematic videos</p>
+        </header>
+
+        <!-- Form Step -->
+        <div id="formStep" class="step active">
+            <form id="generatorForm" class="form">
+                <div class="form-group">
+                    <label for="prompt">
+                        <i class="fas fa-sparkles"></i>
+                        Your Story Prompt
+                    </label>
+                    <textarea 
+                        id="prompt" 
+                        placeholder="e.g. 'a soldier lost in space war' or 'magical forest adventure'"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Style</label>
+                        <select id="style">
+                            <option value="cinematic">🎬 Cinematic</option>
+                            <option value="anime">🎌 Anime</option>
+                            <option value="realistic">📸 Realistic</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Length</label>
+                        <select id="length">
+                            <option value="medium">30s (Recommended)</option>
+                            <option value="short">15s (Fast)</option>
+                            <option value="long">60s (Epic)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <span>Generate Video</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Progress Step -->
+        <div id="progressStep" class="step">
+            <div class="progress-container">
+                <div class="progress-icon">
+                    <div class="spinner"></div>
+                </div>
+                <h2>Creating Your Story Video</h2>
+                <p>AI is working its magic ✨</p>
+                
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="progressText" class="progress-text">0%</div>
+                
+                <div class="progress-steps">
+                    <div class="step-item">
+                        <div class="step-icon">📖</div>
+                        <span>Story Script</span>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">🎨</div>
+                        <span>AI Images</span>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">🎬</div>
+                        <span>Video Render</span>
+                    </div>
+                </div>
+
+                <button id="cancelBtn" class="cancel-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Step -->
+        <div id="resultStep" class="step">
+            <div class="result-container">
+                <h2 id="storyTitle" class="story-title"></h2>
+                <video id="videoPlayer" controls class="video-player"></video>
+                <div id="storySummary" class="story-summary"></div>
+                <div class="result-actions">
+                    <button id="newStoryBtn" class="btn-secondary">
+                        <i class="fas fa-plus"></i> New Story
+                    </button>
+                    <a id="downloadBtn" class="btn-primary" download>
+                        <i class="fas fa-download"></i> Download Video
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
